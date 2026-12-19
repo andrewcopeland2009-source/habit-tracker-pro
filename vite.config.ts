@@ -46,8 +46,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: 'index.html',
-        // The calorie tracker lives under calories/ with its own service worker.
-        navigateFallbackDenylist: [/\/calories\//],
+        // The calorie tracker and ASCEND live under calories/ and ascend/ with their own service workers.
+        navigateFallbackDenylist: [/\/calories\//, /\/ascend\//],
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [

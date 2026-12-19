@@ -69,3 +69,26 @@ npm run dev:calories     # http://localhost:5174/calories/
 npm run build:calories   # builds into dist/calories (npm run build builds both apps)
 node scripts/generate-calorie-icons.mjs   # regenerate its icons
 ```
+
+---
+
+# ASCEND — Life in Numbers
+
+A private, offline-first life logging and analytics PWA in `ascend/`, served at `<site>/ascend/` (on GitHub Pages: `https://<user>.github.io/<repo-name>/ascend/`). Built with React, TypeScript, Tailwind, Lucide, Recharts, Dexie (IndexedDB), dnd-kit and `vite-plugin-pwa`.
+
+- **Today**: date navigation and calendar picker; daily completion score; money today (profit, income, expenses, invested) with monthly target; routine grouped into collapsible category sections; water, meals, workout, reading, skincare, tasks (overdue, today, anytime, upcoming), goals and reflection cards. Cards can be reordered, hidden and added (pin any tracker).
+- **Quick log** (center + button): profit, expense, income, investment, water, meal, workout, reading, task, journal, or any tracker (searchable, filter by category, recently used first). Every form has a fixed record id so double taps can't create duplicates; most logs offer Undo.
+- **Finances**: overview and recurring templates (never counted until confirmed), profit (manual or calculated mode, never summed; pre-tax/after-tax entries, two editable monthly targets, charts, heatmap, sources), income and expenses (search, filters, category breakdown, receipts, largest, trends), budgets, investments (contributions, withdrawals, returns, dated valuations, ROI only when data allows, planned $200 / 14 days funding, expense linking to avoid double counting).
+- **Habits**: unlimited nested categories (drag or arrow reorder, rename, archive, delete-with-move, no circular nesting), category dashboards, tracker builder (yes/no, counter, quantity, duration, currency, rating, checklist; sum/latest/average/count; daily or weekly targets; schedules; reminders), tracker history with heatmaps and versioned definitions, tasks (one-time, recurring, subtasks, priorities, per-occurrence reschedule), goals (manual or linked to a tracker, profit, net cash flow or a book), workouts (PRs, progression) and reading library.
+- **Analytics**: today, 7/30/90 days, this year, all time or custom; compare with the previous equal-length period; filter by category, tracker and business source; locally generated weekly/monthly summaries; consistency with explicit denominators.
+- **Profile**: modules, units (oz/ml, lb/kg), week start, currency display, accent color, chart style, targets, finance categories, reminders, JSON backup/restore (validated, merge or replace, includes photos), CSV exports, erase.
+
+Data rules: money is stored as integer cents; water in millilitres; dates are local calendar days with timestamps stored separately; "no entry", "recorded zero" and "excused" are distinct; past days with nothing recorded have no score rather than 0%; tracker targets, units and schedules are versioned so history keeps the definition it was recorded under.
+
+```bash
+npm run dev:ascend      # http://localhost:5175/ascend/
+npm run build:ascend    # builds into dist/ascend (npm run build builds all three apps)
+node scripts/generate-ascend-icons.mjs
+```
+
+**Install on iPhone:** deploy (see *Deploy* above), open `<site>/ascend/` in Safari → Share → Add to Home Screen. It runs full-screen and works offline after the first load. Reminders only fire while the app is open or recently used (no push server); system notifications need iOS 16.4+ and the Home Screen install. Data lives only on that device — export a backup from Profile → Backup & data regularly. There is no cloud sync and no app-level encryption.
